@@ -1,11 +1,11 @@
 ---
 name: qa-reviewer
-version: 1.1.0
+version: 1.2.0
 description: Realiza auditoria de garantia de qualidade (QA) inspecionando o diff da branch atual contra staging, validando cobertura de testes automatizados e gerando o roteiro detalhado de testes para QA humano.
 disable-model-invocation: true
 ---
 
-# QA Reviewer & Test Plan Generator `v1.1.0`
+# QA Reviewer & Test Plan Generator `v1.2.0`
 
 Inspeciona as alterações realizadas na branch de trabalho atual em relação à branch `staging` (ou `develop`), audita se há testes automatizados suficientes e constrói o roteiro estruturado de testes de QA para validação humana ou de aceitação.
 
@@ -23,6 +23,9 @@ Inspeciona as alterações realizadas na branch de trabalho atual em relação �
 - Execute a suíte de testes do projeto:
   `./gradlew testDebugUnitTest`
 - Se os testes falharem ou se não houver testes cobrindo a nova lógica, alerte imediatamente antes de aprovar a transição.
+- **Auditoria de Imutabilidade de Testes Aprovados (Bloqueio Crítico)**:
+  - Inspecione no diff todas as modificações, relaxamentos de asserção, marcações de `skip`/`xfail` ou remoções em testes pré-existentes no circuito (unitários, de integração, E2E ou de qualquer outra natureza).
+  - Se algum teste já aprovado pelo usuário foi alterado para fazê-lo passar **sem solicitação explícita ou aprovação expressa do usuário**, marque imediatamente como **bloqueio crítico de governança**, reprove a transição para `staging` e exija a restauração do teste (corrigindo o código de produção) ou a aprovação expressa do usuário.
 - **Auditoria de Documentação em `docs/`**:
   - Verifique se a implementação, as decisões tomadas e o funcionamento técnico foram registrados em `docs/implementations/` (ou em ADR em `docs/adr/`).
   - Se a branch adicionou ou alterou funcionalidades sem documentar o "o quê", "por que" e "como", marque como **bloqueio de governança**, pois outros agentes dependerão dessa documentação para futuras implementações.
